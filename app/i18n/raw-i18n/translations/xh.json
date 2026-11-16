@@ -3007,6 +3007,7 @@
     "note": "Note",
     "notification": "Notification",
     "ok": "KULUNGILE",
+    "okay": "Kulungile",
     "or": "okanye",
     "openWallet": "Open Wallet",
     "onchain": "Onchain",
@@ -3086,7 +3087,9 @@
     "network": {
       "server": "Server Error. Please try again later",
       "request": "Request issue.\nContact support if the problem persists",
-      "connection": "Connection issue.\nVerify your internet connection"
+      "connection": "Connection issue.\nVerify your internet connection",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Unexpected error occurred",
     "restartApp": "Please restart the application.",
@@ -4366,6 +4369,8 @@
     "hasFundsWarningTitle": "Isilumkiso",
     "hasFundsWarningBody": "Ipokotho yakho inebhalansi ye-{balance}. Ngenxa yokhuseleko lwakho, asivumeli ukucinywa kweeakhawunti ezineemali.",
     "hasFundsWarningHelper": "Ukuze uqhubeke nokucima, sisa imali eseakhawuntini yakho okanye unikele kuluhlu lweemali ezijikelezayo.",
-    "hasFundsWarningButton": "Buyela"
+    "hasFundsWarningButton": "Buyela",
+    "removalFailed": "Ayikwazanga ukususa i-akhawunti {identifier: string}. Nceda uzame kwakhona.",
+    "removalIncomplete": "Ayikwazanga ukususa ngokupheleleyo i-akhawunti {identifier: string}. Qhagamshelana no-{email: string} ukuze ufumane uncedo."
   }
 }

@@ -3007,6 +3007,7 @@
     "note": "Նշում",
     "notification": "Ծանուցում",
     "ok": "OK ",
+    "okay": "Լավ",
     "or": "կամ",
     "openWallet": "Բաց դրամապանակ",
     "onchain": "Onchain",
@@ -3086,7 +3087,9 @@
     "network": {
       "server": "Սերվերի սխալ։ Խնդրում ենք կրկին փորձել ավելի ուշ",
       "request": "Հարցման խնդիր։\nԿապ հաստատեք աջակցության ծառայության հետ խնդրի չվերանալու դեպքում։ ",
-      "connection": "Կապի խնդիր։\nՍտուգեք Ձեր համացանցի կապը "
+      "connection": "Կապի խնդիր։\nՍտուգեք Ձեր համացանցի կապը ",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Անսպասելի սխալ",
     "restartApp": "Խնդրում ենք վերաթողարկել հավելվածը։ ",
@@ -4366,6 +4369,8 @@
     "hasFundsWarningTitle": "Զգուշացում",
     "hasFundsWarningBody": "Ձեր դրամապանակում առկա է {balance} միջոցներ։ Ձեր անվտանգության համար մենք թույլ չենք տալիս ջնջել միջոցներ պարունակող հաշիվներ։",
     "hasFundsWarningHelper": "Ջնջումը շարունակելու համար դատարկեք ձեր հաշիվը կամ նվիրաբերեք շրջանաձև տնտեսություններին։",
-    "hasFundsWarningButton": "Հետ"
+    "hasFundsWarningButton": "Հետ",
+    "removalFailed": "{identifier: string} հաշիվը չհաջողվեց հեռացնել: Փորձեք նորից:",
+    "removalIncomplete": "{identifier: string} հաշիվը չհաջողվեց ամբողջությամբ հեռացնել: Օգնության համար դիմեք {email: string}:"
   }
 }

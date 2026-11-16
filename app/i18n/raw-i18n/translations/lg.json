@@ -3007,6 +3007,7 @@
     "note": "Ebbaluwa",
     "notification": "Ekilango",
     "ok": "kale",
+    "okay": "Kale",
     "or": "oba",
     "openWallet": "Waleti Enzigule",
     "onchain": "Ku lujegere",
@@ -3086,7 +3087,9 @@
     "network": {
       "server": "Ensobi ku seva. Tukusaba oddemu ogezeeko oluvannyuma",
       "request": "Saba ensonga.\nTukirira obuyambi singa ekizibu kigenda mu maaso ",
-      "connection": "Ensonga y'okuyungibwa.\nKakasa omukutu gwo ogwa yintaneeti"
+      "connection": "Ensonga y'okuyungibwa.\nKakasa omukutu gwo ogwa yintaneeti",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Ensobi etasuubirwa yabaddewo",
     "restartApp": "Tukusaba oddemu okutandika application.",
@@ -4366,6 +4369,8 @@
     "hasFundsWarningTitle": "Okulabula",
     "hasFundsWarningBody": "Ssente zo eziri ku akawunti ze {balance}. Olw'obukuumi bwo, tetukkiriza kusangulawo akawunti ezirimu sente.",
     "hasFundsWarningHelper": "Okweyongera okusangulawo, jjawo sente zo oba kuba ne togaba mu economies circular.",
-    "hasFundsWarningButton": "Komawo"
+    "hasFundsWarningButton": "Komawo",
+    "removalFailed": "Akawunti {identifier: string} tesobose kuggyibwawo. Gezaako nate.",
+    "removalIncomplete": "Akawunti {identifier: string} tesobose kuggyibwawo yonna. Tuukirira {email: string} okufuna obuyambi."
   }
 }

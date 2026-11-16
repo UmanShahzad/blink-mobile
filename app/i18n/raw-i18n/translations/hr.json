@@ -3007,6 +3007,7 @@
     "note": "Bilješka",
     "notification": "Obavijest",
     "ok": "OK",
+    "okay": "U redu",
     "or": "ili",
     "openWallet": "Otvori Novčanik",
     "onchain": "Onchain",
@@ -3086,7 +3087,9 @@
     "network": {
       "server": "Pogreška servera. Molimo pokušajte ponovo kasnije",
       "request": "Problem zahtjeva.\nKontaktirajte podršku ako problem potraje",
-      "connection": "Problem s vezom.\nProvjerite svoju internetsku vezu"
+      "connection": "Problem s vezom.\nProvjerite svoju internetsku vezu",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Došlo je do neočekivane pogreške",
     "restartApp": "Molimo ponovno pokrenite aplikaciju.",
@@ -4366,6 +4369,8 @@
     "hasFundsWarningTitle": "Upozorenje",
     "hasFundsWarningBody": "Vaš novčanik ima saldo od {balance}. Radi vaše sigurnosti ne dopuštamo brisanje računa sa sredstvima.",
     "hasFundsWarningHelper": "Da biste nastavili s brisanjem, ispraznite svoj račun ili donirajte u kružne ekonomije.",
-    "hasFundsWarningButton": "Natrag"
+    "hasFundsWarningButton": "Natrag",
+    "removalFailed": "Račun {identifier: string} nije moguće ukloniti. Pokušajte ponovno.",
+    "removalIncomplete": "Račun {identifier: string} nije moguće potpuno ukloniti. Za pomoć se obratite na {email: string}."
   }
 }

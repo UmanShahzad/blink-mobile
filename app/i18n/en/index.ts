@@ -3154,6 +3154,7 @@ const en: BaseTranslation = {
     note: "Note",
     notification: "Notification",
     ok: "OK",
+    okay: "Okay",
     or: "or",
     openWallet: "Open Wallet",
     onchain: "Onchain",
@@ -3236,6 +3237,8 @@ const en: BaseTranslation = {
       server: "Server Error. Please try again later",
       request: "Request issue.\nContact support if the problem persists",
       connection: "Connection issue.\nVerify your internet connection",
+      statusCode: "Status code: {statusCode: number}",
+      errorCode: "Error code: {errorCode: string}",
     },
     unexpectedError: "Unexpected error occurred",
     restartApp: "Please restart the application.",
@@ -4619,6 +4622,9 @@ const en: BaseTranslation = {
     hasFundsWarningHelper:
       "To proceed with deletion, either empty your account or donate to circular economies.",
     hasFundsWarningButton: "Go back",
+    removalFailed: "Couldn't remove account {identifier: string}. Please try again.",
+    removalIncomplete:
+      "Couldn't fully remove account {identifier: string}. Contact {email: string} for help.",
   },
 }
 
