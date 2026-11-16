@@ -234,11 +234,6 @@ jest.mock("@app/screens/send-bitcoin-screen/use-fee", () => ({
   default: (...args: unknown[]) => mockUseFee(...args),
 }))
 
-const mockToastShow = jest.fn()
-jest.mock("@app/utils/toast", () => ({
-  toastShow: (...args: unknown[]) => mockToastShow(...args),
-}))
-
 const verifyPaymentSettledMock = jest.fn()
 jest.mock("@app/screens/send-bitcoin-screen/hooks/use-verify-payment-settled", () => ({
   useVerifyPaymentSettled: () => verifyPaymentSettledMock,
@@ -1614,10 +1609,14 @@ describe("SendBitcoinConfirmationScreen — 409 idempotency conflict recovery", 
     expect(verifyPaymentSettledMock).not.toHaveBeenCalled()
   })
 
-  it("disables the slider after an ambiguous throw, so a second swipe sends nothing", async () => {
-    // A non-409 throw may have landed. The hook stays locked (pinned in the hook spec);
-    // the screen's half is that the failure on show disables the slider too.
-    sendPaymentMock.mockRejectedValueOnce(new Error("network died"))
+  it("keeps the slider armed after an ambiguous throw, so the user can retry", async () => {
+    // A non-409 throw is the ambiguous case: the request may have landed. The hook
+    // reopens sendPayment under the same key (pinned in the hook spec); the screen's half
+    // of the contract is that the slider is gated by sendPayment alone, never by
+    // hasAttemptedSend, so a second swipe actually fires.
+    sendPaymentMock
+      .mockRejectedValueOnce(new Error("network died"))
+      .mockResolvedValueOnce({ status: "SUCCESS", extraInfo: {} })
 
     render(
       <ContextForScreen>
@@ -1631,13 +1630,13 @@ describe("SendBitcoinConfirmationScreen — 409 idempotency conflict recovery", 
 
     expectInlineAndInSheet(LL.SendBitcoinConfirmationScreen.paymentMayStillLand())
     expect(verifyPaymentSettledMock).not.toHaveBeenCalled()
-    expect(screen.getByTestId("slider").props.accessibilityState.disabled).toBe(true)
+    expect(screen.getByTestId("slider").props.accessibilityState.disabled).toBe(false)
 
     await act(async () => {
       fireEvent.press(screen.getByTestId("slider"))
     })
 
-    expect(sendPaymentMock).toHaveBeenCalledTimes(1)
+    expect(sendPaymentMock).toHaveBeenCalledTimes(2)
   })
 })
 
@@ -2173,26 +2172,6 @@ describe("SendBitcoinConfirmationScreen — review layout", () => {
 
       expect(lastSliderProps().disabled).toBe(true)
     })
-
-    it("quotes again with a toast, and no failure, when the quote moved before the slide", async () => {
-      btcFee(100)
-      sendPaymentMock.mockResolvedValueOnce({
-        status: "FAILURE",
-        errorsMessage: SelfCustodialErrorCode.QuoteMoved,
-      })
-      await renderReview(buildBtcSettlementRoute(1000))
-      expect(mockUseFee).toHaveBeenLastCalledWith(expect.anything(), 0)
-
-      await act(async () => {
-        fireEvent.press(screen.getByTestId("slider"))
-      })
-
-      expect(mockToastShow).toHaveBeenCalledWith(
-        expect.objectContaining({ type: "warning" }),
-      )
-      expect(mockUseFee).toHaveBeenLastCalledWith(expect.anything(), 1)
-      expect(lastSliderProps().disabled).toBe(false)
-    })
   })
 
   describe("amount currency", () => {
@@ -2716,7 +2695,9 @@ describe("SendBitcoinConfirmationScreen — error message sheet", () => {
   })
 
   describe("closing", () => {
-    it("only hides the sheet on close: the inline error stays and the slider stays off", async () => {
+    /** As on main: a failed send unlocks, and sliding again retries the same payment under
+     *  the same idempotency key, which the backend dedupes. */
+    it("only hides the sheet on close: the inline error stays and the slider retries the same payment", async () => {
       sendPaymentMock.mockResolvedValueOnce({
         status: "FAILURE",
         errorsMessage: "route not found",
@@ -2736,11 +2717,10 @@ describe("SendBitcoinConfirmationScreen — error message sheet", () => {
       expect(
         screen.getByText(LL.SendBitcoinConfirmationScreen.somethingWentWrong()),
       ).toBeTruthy()
-      expect(screen.getByTestId("slider").props.accessibilityState.disabled).toBe(true)
+      expect(screen.getByTestId("slider").props.accessibilityState.disabled).toBe(false)
 
-      // A second slide after closing sends nothing.
       await slide()
-      expect(sendPaymentMock).toHaveBeenCalledTimes(1)
+      expect(sendPaymentMock).toHaveBeenCalledTimes(2)
     })
 
     it("stays closed while the same fee failure holds", async () => {
