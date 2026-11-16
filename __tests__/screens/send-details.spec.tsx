@@ -1082,22 +1082,7 @@ describe("daily limit that could not be read", () => {
     expect(mockWithdrawalLimitsQuery.refetch).toHaveBeenCalledTimes(1)
   })
 
-  it("treats a remaining limit of 0 as spent and opens the over-limit sheet", async () => {
-    loadLocale("en")
-    const LL = i18nObject("en")
-    mockWithdrawalAllowance.remaining = 0
-
-    await renderOnchain()
-    fireEvent.press(screen.getByTestId("Key 1"))
-    await flushAsync()
-    await flushAsync()
-
-    const sheet = within(await screen.findByTestId(ERROR_SHEET_TEST_ID))
-    expect(sheet.getByText(LL.SendBitcoinConfirmationScreen.changeAmount())).toBeTruthy()
-    expect(screen.getByTestId(LL.common.next()).props.accessibilityState?.disabled).toBe(
-      true,
-    )
-  })
+  // A remaining limit of 0 reads as no limit, as on main (blink-wip#1273 G1, senior dev).
 })
 
 describe("high-fee sheet (blink-wip#1323)", () => {
