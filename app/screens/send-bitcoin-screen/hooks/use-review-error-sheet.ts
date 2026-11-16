@@ -113,7 +113,7 @@ export const useReviewErrorSheet = ({
       dismiss: sheet.dismiss,
       title: LL.SendBitcoinConfirmationScreen.dustSweepSheetTitle(),
       message: lastNoticeText.current ?? "",
-      button: { primaryLabel: LL.common.ok(), onPrimaryPress: sheet.dismiss },
+      button: { primaryLabel: LL.common.okay(), onPrimaryPress: sheet.dismiss },
       hasHaptic: false,
       changeAmount: exits.changeAmount,
       dustSweepText,

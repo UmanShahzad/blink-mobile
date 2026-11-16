@@ -2668,7 +2668,7 @@ describe("SendBitcoinConfirmationScreen — error message sheet", () => {
         sheet.getByText(LL.SendBitcoinConfirmationScreen.dustSweepSheetTitle()),
       ).toBeTruthy()
       expect(sheet.queryByText(LL.SendBitcoinScreen.problemSheetTitle())).toBeNull()
-      expect(sheet.getByText(LL.common.ok())).toBeTruthy()
+      expect(sheet.getByText(LL.common.okay())).toBeTruthy()
     })
 
     it("opens without the error haptic: it is a notice, not a failure", async () => {
@@ -2686,7 +2686,7 @@ describe("SendBitcoinConfirmationScreen — error message sheet", () => {
       await renderReview(buildUsdSettlementRoute(200))
 
       await act(async () => {
-        fireEvent.press(sheetButton(LL.common.ok()))
+        fireEvent.press(sheetButton(LL.common.okay()))
       })
       await flushEffects()
 
@@ -2699,7 +2699,7 @@ describe("SendBitcoinConfirmationScreen — error message sheet", () => {
     it("stays closed once dismissed when the amounts in it change", async () => {
       await renderReview(buildUsdSettlementRoute(200))
       await act(async () => {
-        fireEvent.press(sheetButton(LL.common.ok()))
+        fireEvent.press(sheetButton(LL.common.okay()))
       })
 
       usdBalance(1100)
