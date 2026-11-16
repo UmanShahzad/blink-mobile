@@ -3051,7 +3051,9 @@
     "network": {
       "server": "Server bermasalah. Sila cuba lagi",
       "request": "Laporkan isu ini\nHubungi pasukan sokongan jika masalah kekal terjadi ",
-      "connection": "Masalah perhubungan.\nPastikan sambungan internet anda ada"
+      "connection": "Masalah perhubungan.\nPastikan sambungan internet anda ada",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Masalah yang tidak dijangka telah terjadi ",
     "restartApp": "Sila mula semula aplikasi ini",
@@ -4324,6 +4326,8 @@
     "hasFundsWarningTitle": "Amaran",
     "hasFundsWarningBody": "Dompet anda mempunyai baki sebanyak {balance}. Demi keselamatan anda, kami tidak membenarkan pemadaman akaun yang mempunyai dana.",
     "hasFundsWarningHelper": "Untuk meneruskan pemadaman, kosongkan akaun anda atau dermakan kepada ekonomi pekeliling.",
-    "hasFundsWarningButton": "Kembali"
+    "hasFundsWarningButton": "Kembali",
+    "removalFailed": "Tidak dapat mengalih keluar akaun {identifier: string}. Sila cuba lagi.",
+    "removalIncomplete": "Tidak dapat mengalih keluar akaun {identifier: string} sepenuhnya. Hubungi {email: string} untuk bantuan."
   }
 }

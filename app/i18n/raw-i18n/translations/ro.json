@@ -3051,7 +3051,9 @@
     "network": {
       "server": "Eroare de server. Vă rugăm să încercați din nou mai târziu",
       "request": "Problemă de solicitare.\nContactați asistența dacă problema persistă",
-      "connection": "Problemă de conexiune.\nVerificați conexiunea la internet"
+      "connection": "Problemă de conexiune.\nVerificați conexiunea la internet",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Eroare neașteptată",
     "restartApp": "Vă rugăm să reporniți aplicația.",
@@ -4324,6 +4326,8 @@
     "hasFundsWarningTitle": "Avertisment",
     "hasFundsWarningBody": "Portofelul tău are un sold de {balance}. Pentru siguranța ta, nu permitem ștergerea conturilor cu fonduri.",
     "hasFundsWarningHelper": "Pentru a continua ștergerea, golește-ți contul sau donează către economii circulare.",
-    "hasFundsWarningButton": "Înapoi"
+    "hasFundsWarningButton": "Înapoi",
+    "removalFailed": "Contul {identifier: string} nu a putut fi eliminat. Încearcă din nou.",
+    "removalIncomplete": "Contul {identifier: string} nu a putut fi eliminat complet. Contactează {email: string} pentru ajutor."
   }
 }

@@ -3051,7 +3051,9 @@
     "network": {
       "server": "خطأ في الخادم. الرجاء معاودة المحاولة في وقت لاحق",
       "request": "طلب مشكلة.\nاتصل بالدعم إذا استمرت المشكلة.",
-      "connection": "مشكلة في الاتصال.\nتأكدت من اتصالك بالانترنت."
+      "connection": "مشكلة في الاتصال.\nتأكدت من اتصالك بالانترنت.",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "حدث خطأ غير متوقع",
     "restartApp": "أعد تشغيل التطبيق من فضلك.",
@@ -4324,6 +4326,8 @@
     "hasFundsWarningTitle": "تحذير",
     "hasFundsWarningBody": "محفظتك تحتوي على رصيد قدره {balance}. للحفاظ على سلامتك، لا نسمح بحذف الحسابات التي تحتوي على أموال.",
     "hasFundsWarningHelper": "للمتابعة في الحذف، يرجى إفراغ حسابك أو التبرع للاقتصادات الدائرية.",
-    "hasFundsWarningButton": "العودة"
+    "hasFundsWarningButton": "العودة",
+    "removalFailed": "تعذّرت إزالة الحساب {identifier: string}. يرجى المحاولة مرة أخرى.",
+    "removalIncomplete": "تعذّرت إزالة الحساب {identifier: string} بالكامل. تواصل مع {email: string} للمساعدة."
   }
 }

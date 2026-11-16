@@ -15,12 +15,10 @@ declare module "@rn-vui/themed" {
     surfacePressed: string
     surfaceStatic: string
     accent: string
-    accent2: string
-    accent3: string
-    accent4: string
     errorBackground: string
     backdrop: string
     backdropStrong: string
+    scrim: string
 
     // Role tokens — share a value with another token today, do a different job.
     textOnAccent: string
@@ -28,6 +26,7 @@ declare module "@rn-vui/themed" {
     textPlaceholder: string
     borderStrong: string
     surfaceInactive: string
+    surfaceFocused: string
 
     // static* tokens never invert between light and dark mode.
     // Allowed only on screens that require no inversion (QR code, camera)
@@ -43,6 +42,9 @@ declare module "@rn-vui/themed" {
     staticBrandYellow: string
     staticBrandSunset: string
     staticWarningBackground: string
+    staticBlue: string
+    staticBrightBlue: string
+    staticPaleBlue: string
 
     loaderForeground: string
     loaderBackground: string
@@ -55,12 +57,6 @@ declare module "@rn-vui/themed" {
     readonly black: string
     /** @deprecated use accent */
     readonly primary: string
-    /** @deprecated use accent2 */
-    primary3: string
-    /** @deprecated use accent3 */
-    primary4: string
-    /** @deprecated use accent4 */
-    primary5: string
     /** @deprecated use textPrimary */
     readonly grey0: string
     /** @deprecated use textSecondary */
@@ -112,11 +108,11 @@ declare module "@rn-vui/themed" {
     /** @deprecated use staticWarningBackground */
     _warningLight: string
 
-    /** @deprecated flagged for design review — not the brand blue, do not use */
+    /** @deprecated use staticBlue */
     _blue: string
-    /** @deprecated flagged for design review — not the brand blue, do not use */
+    /** @deprecated use staticBrightBlue */
     _lightBlue: string
-    /** @deprecated flagged for design review — not the brand blue, do not use */
+    /** @deprecated use staticPaleBlue */
     _sky: string
 
     transparent: string

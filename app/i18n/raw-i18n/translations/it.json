@@ -3051,7 +3051,9 @@
         "network": {
             "server": "Server Error. Per favore riprova.",
             "request": "Request issue\nContatta l'assistenza se il problema persiste",
-            "connection": "Problema di connessione.\nVerificare la connessione a Internet"
+            "connection": "Problema di connessione.\nVerificare la connessione a Internet",
+            "statusCode": "Status code: {statusCode: number}",
+            "errorCode": "Error code: {errorCode: string}"
         },
         "unexpectedError": "Si è verificato un errore imprevisto",
         "restartApp": "Per favore riavvia l'applicazione",
@@ -4324,6 +4326,8 @@
         "hasFundsWarningTitle": "Attenzione",
         "hasFundsWarningBody": "Il tuo portafoglio ha un saldo di {balance}. Per la tua sicurezza, non consentiamo l'eliminazione di account con fondi.",
         "hasFundsWarningHelper": "Per procedere con l'eliminazione, svuota il tuo account o fai una donazione a economie circolari.",
-        "hasFundsWarningButton": "Indietro"
+        "hasFundsWarningButton": "Indietro",
+        "removalFailed": "Impossibile rimuovere l'account {identifier: string}. Riprova.",
+        "removalIncomplete": "Impossibile rimuovere completamente l'account {identifier: string}. Contatta {email: string} per assistenza."
     }
 }

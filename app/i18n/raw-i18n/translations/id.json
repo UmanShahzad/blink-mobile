@@ -3051,7 +3051,9 @@
     "network": {
       "server": "Kesalahan Server. Silakan coba lagi nanti",
       "request": "Masalah permintaan.\nHubungi dukungan jika masalah berlanjut",
-      "connection": "Masalah koneksi.\nPeriksa koneksi internet Anda"
+      "connection": "Masalah koneksi.\nPeriksa koneksi internet Anda",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Terjadi kesalahan yang tidak terduga",
     "restartApp": "Silakan mulai ulang aplikasi.",
@@ -4324,6 +4326,8 @@
     "hasFundsWarningTitle": "Peringatan",
     "hasFundsWarningBody": "Dompet Anda memiliki saldo {balance}. Demi keamanan Anda, kami tidak mengizinkan penghapusan akun yang masih memiliki dana.",
     "hasFundsWarningHelper": "Untuk melanjutkan penghapusan, kosongkan akun Anda atau donasikan ke ekonomi sirkular.",
-    "hasFundsWarningButton": "Kembali"
+    "hasFundsWarningButton": "Kembali",
+    "removalFailed": "Tidak dapat menghapus akun {identifier: string}. Silakan coba lagi.",
+    "removalIncomplete": "Tidak dapat menghapus akun {identifier: string} sepenuhnya. Hubungi {email: string} untuk bantuan."
   }
 }

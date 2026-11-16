@@ -3051,7 +3051,9 @@
     "network": {
       "server": "Server Fout. Probeer het later opnieuw.",
       "request": "Vraag probleem aan.\nNeem contact op met de technische ondersteuning als het probleem zich blijft voordoen",
-      "connection": "Verbindingsprobleem.\nControleer uw internetverbinding"
+      "connection": "Verbindingsprobleem.\nControleer uw internetverbinding",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Er is een onverwachte fout opgetreden",
     "restartApp": "Start de toepassing opnieuw.",
@@ -4324,6 +4326,8 @@
     "hasFundsWarningTitle": "Waarschuwing",
     "hasFundsWarningBody": "Je portemonnee heeft een saldo van {balance}. Voor je veiligheid staan we het verwijderen van accounts met geld er nog op niet toe.",
     "hasFundsWarningHelper": "Om door te gaan met verwijderen, maak je account leeg of doneer aan circulaire economieën.",
-    "hasFundsWarningButton": "Terug"
+    "hasFundsWarningButton": "Terug",
+    "removalFailed": "Kan account {identifier: string} niet verwijderen. Probeer het opnieuw.",
+    "removalIncomplete": "Kan account {identifier: string} niet volledig verwijderen. Neem contact op met {email: string} voor hulp."
   }
 }

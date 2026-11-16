@@ -3051,7 +3051,9 @@
     "network": {
       "server": "Kosa la seva. Tafadhali jaribu tena baadaye",
       "request": "Tatizo la kuulizia. Wasiliana na usaidizi tatizo likiendelea.",
-      "connection": "Shida la muunganisho. Thibitisha muunganisho wako wa mtandao"
+      "connection": "Shida la muunganisho. Thibitisha muunganisho wako wa mtandao",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Kosa lisilotarajiwa limetokea",
     "restartApp": "Tafadhali anzisha programu tena",
@@ -4324,6 +4326,8 @@
     "hasFundsWarningTitle": "Onyo",
     "hasFundsWarningBody": "Pochi yako ina salio la {balance}. Kwa usalama wako, hatukuruhusu kufuta akaunti zenye fedha.",
     "hasFundsWarningHelper": "Ili kuendelea na kufutwa, futa fedha kwenye akaunti yako au changia kwa uchumi wa mzunguko.",
-    "hasFundsWarningButton": "Rudi nyuma"
+    "hasFundsWarningButton": "Rudi nyuma",
+    "removalFailed": "Imeshindwa kuondoa akaunti {identifier: string}. Tafadhali jaribu tena.",
+    "removalIncomplete": "Imeshindwa kuondoa akaunti {identifier: string} kikamilifu. Wasiliana na {email: string} kwa msaada."
   }
 }
