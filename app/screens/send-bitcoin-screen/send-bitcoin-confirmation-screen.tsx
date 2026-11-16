@@ -43,7 +43,6 @@ import {
   ZeroUsdMoneyAmount,
 } from "@app/types/amounts"
 import { useSendDustWarning } from "@app/self-custodial/hooks"
-import { SelfCustodialErrorCode } from "@app/self-custodial/sdk-error"
 import { logPaymentAttempt, logPaymentResult } from "@app/utils/analytics"
 import { reportError } from "@app/utils/error-logging"
 import { CommonActions, RouteProp, useNavigation } from "@react-navigation/native"
@@ -175,8 +174,7 @@ const SendBitcoinConfirmationScreen: React.FC<Props> = ({ route }) => {
     },
   } = useAppConfig()
 
-  const { fee, recipientAmount, isAwaitingIncludedFee, requote } =
-    useReviewQuote(paymentDetail)
+  const { fee, recipientAmount, isAwaitingIncludedFee } = useReviewQuote(paymentDetail)
 
   /** The receipt a landed payment opens from Sent, kept until the sender asks for it. */
   const sentReceiptRef =
@@ -411,11 +409,6 @@ const SendBitcoinConfirmationScreen: React.FC<Props> = ({ route }) => {
         return
       }
 
-      if (errorsMessage === SelfCustodialErrorCode.QuoteMoved) {
-        requote()
-        return
-      }
-
       if (status === "ALREADY_PAID") {
         setPaymentError(
           LL.SendBitcoinConfirmationScreen.invoiceAlreadyPaid(),
@@ -502,7 +495,6 @@ const SendBitcoinConfirmationScreen: React.FC<Props> = ({ route }) => {
     verifyPaymentSettled,
     failureCopy,
     errorMsgActionFor,
-    requote,
   ])
 
   let validAmount = true
@@ -778,7 +770,6 @@ const SendBitcoinConfirmationScreen: React.FC<Props> = ({ route }) => {
               disabled={
                 !validAmount ||
                 !sendPayment ||
-                Boolean(paymentFailure) ||
                 isAwaitingIncludedFee ||
                 feeUnavailable ||
                 dustNotEvaluable
