@@ -10034,6 +10034,10 @@ type RootTranslation = {
 		 */
 		ok: string
 		/**
+		 * O​k​a​y
+		 */
+		okay: string
+		/**
 		 * o​r
 		 */
 		or: string
@@ -10337,6 +10341,16 @@ type RootTranslation = {
 		​V​e​r​i​f​y​ ​y​o​u​r​ ​i​n​t​e​r​n​e​t​ ​c​o​n​n​e​c​t​i​o​n
 			 */
 			connection: string
+			/**
+			 * S​t​a​t​u​s​ ​c​o​d​e​:​ ​{​s​t​a​t​u​s​C​o​d​e​}
+			 * @param {number} statusCode
+			 */
+			statusCode: RequiredParams<'statusCode'>
+			/**
+			 * E​r​r​o​r​ ​c​o​d​e​:​ ​{​e​r​r​o​r​C​o​d​e​}
+			 * @param {string} errorCode
+			 */
+			errorCode: RequiredParams<'errorCode'>
 		}
 		/**
 		 * U​n​e​x​p​e​c​t​e​d​ ​e​r​r​o​r​ ​o​c​c​u​r​r​e​d
@@ -14594,6 +14608,17 @@ type RootTranslation = {
 		 * G​o​ ​b​a​c​k
 		 */
 		hasFundsWarningButton: string
+		/**
+		 * C​o​u​l​d​n​'​t​ ​r​e​m​o​v​e​ ​a​c​c​o​u​n​t​ ​{​i​d​e​n​t​i​f​i​e​r​}​.​ ​P​l​e​a​s​e​ ​t​r​y​ ​a​g​a​i​n​.
+		 * @param {string} identifier
+		 */
+		removalFailed: RequiredParams<'identifier'>
+		/**
+		 * C​o​u​l​d​n​'​t​ ​f​u​l​l​y​ ​r​e​m​o​v​e​ ​a​c​c​o​u​n​t​ ​{​i​d​e​n​t​i​f​i​e​r​}​.​ ​C​o​n​t​a​c​t​ ​{​e​m​a​i​l​}​ ​f​o​r​ ​h​e​l​p​.
+		 * @param {string} email
+		 * @param {string} identifier
+		 */
+		removalIncomplete: RequiredParams<'email' | 'identifier'>
 	}
 }
 
@@ -24478,6 +24503,10 @@ export type TranslationFunctions = {
 		 */
 		ok: () => LocalizedString
 		/**
+		 * Okay
+		 */
+		okay: () => LocalizedString
+		/**
 		 * or
 		 */
 		or: () => LocalizedString
@@ -24779,6 +24808,14 @@ export type TranslationFunctions = {
 		Verify your internet connection
 			 */
 			connection: () => LocalizedString
+			/**
+			 * Status code: {statusCode}
+			 */
+			statusCode: (arg: { statusCode: number }) => LocalizedString
+			/**
+			 * Error code: {errorCode}
+			 */
+			errorCode: (arg: { errorCode: string }) => LocalizedString
 		}
 		/**
 		 * Unexpected error occurred
@@ -28950,6 +28987,14 @@ export type TranslationFunctions = {
 		 * Go back
 		 */
 		hasFundsWarningButton: () => LocalizedString
+		/**
+		 * Couldn't remove account {identifier}. Please try again.
+		 */
+		removalFailed: (arg: { identifier: string }) => LocalizedString
+		/**
+		 * Couldn't fully remove account {identifier}. Contact {email} for help.
+		 */
+		removalIncomplete: (arg: { email: string, identifier: string }) => LocalizedString
 	}
 }
 

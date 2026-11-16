@@ -42,8 +42,10 @@ import {
   SEND_HERO_PRIMARY_TEST_ID,
   SEND_HERO_SECONDARY_TEST_ID,
 } from "@app/screens/send-bitcoin-screen/send-hero"
+import { SEND_REVIEW_COPY_TEST_ID } from "@app/screens/send-bitcoin-screen/review/send-review-destination"
 
 import { flushEffects } from "../helpers/flush-effects"
+import { surfaceColor } from "../helpers/surface-color"
 import { waitForStableRender } from "../helpers/wait-for-stable-render"
 import { ContextForScreen } from "./helper"
 
@@ -526,6 +528,21 @@ describe("SendBitcoinConfirmationScreen", () => {
     )
 
     expect(feeRow().getByText("₦0 ($0.00)")).toBeTruthy()
+  })
+
+  it("paints the details card static and keeps the copyable destination interactive", async () => {
+    await renderSettled(
+      <ContextForScreen>
+        <Intraledger route={route} />
+      </ContextForScreen>,
+    )
+
+    expect(surfaceColor(screen.getByTestId(SEND_REVIEW_COPY_TEST_ID))).toBe(
+      colors.light.surfaceInteractive,
+    )
+    expect(surfaceColor(screen.getByTestId("Successful Fee"))).toBe(
+      colors.light.surfaceStatic,
+    )
   })
 
   it("Send Screen Confirmation - Lightning lnurl Payment", async () => {
@@ -2653,7 +2670,7 @@ describe("SendBitcoinConfirmationScreen — error message sheet", () => {
         sheet.getByText(LL.SendBitcoinConfirmationScreen.dustSweepSheetTitle()),
       ).toBeTruthy()
       expect(sheet.queryByText(LL.SendBitcoinScreen.problemSheetTitle())).toBeNull()
-      expect(sheet.getByText(LL.common.ok())).toBeTruthy()
+      expect(sheet.getByText(LL.common.okay())).toBeTruthy()
     })
 
     it("opens without the error haptic: it is a notice, not a failure", async () => {
@@ -2671,7 +2688,7 @@ describe("SendBitcoinConfirmationScreen — error message sheet", () => {
       await renderReview(buildUsdSettlementRoute(200))
 
       await act(async () => {
-        fireEvent.press(sheetButton(LL.common.ok()))
+        fireEvent.press(sheetButton(LL.common.okay()))
       })
       await flushEffects()
 
@@ -2684,7 +2701,7 @@ describe("SendBitcoinConfirmationScreen — error message sheet", () => {
     it("stays closed once dismissed when the amounts in it change", async () => {
       await renderReview(buildUsdSettlementRoute(200))
       await act(async () => {
-        fireEvent.press(sheetButton(LL.common.ok()))
+        fireEvent.press(sheetButton(LL.common.okay()))
       })
 
       usdBalance(1100)

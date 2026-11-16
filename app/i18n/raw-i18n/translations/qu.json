@@ -3007,6 +3007,7 @@
     "note": "Willana",
     "notification": "Willanakuy",
     "ok": "Ay",
+    "okay": "Ay",
     "or": "or",
     "openWallet": "Qipi qillqayniy",
     "onchain": "Onchain",
@@ -3086,7 +3087,9 @@
     "network": {
       "server": "Servidorta llank'ayta kani. Kaypiqa, qhipanichu kani kachun.",
       "request": "Llank'ayta kani. Ñuqaqmi, kawsninmanta, kawsaynin rikch'asqanapaqmi kawsayninanta rik'asqanapaq kachkanmi, llank'ayta kani.",
-      "connection": "Kawsayninmanta, hamut'aypi tukuy pacha, kawsaynin rikch'asqanapaqmi kawsayninanta rikch'asqanapaq kachkanmi. Kawsayninmanta, internetpi kawsaynin rikch'asqanapaqmi kawsayninanta rikch'asqanapaq kachkanmi, llank'ayta kani."
+      "connection": "Kawsayninmanta, hamut'aypi tukuy pacha, kawsaynin rikch'asqanapaqmi kawsayninanta rikch'asqanapaq kachkanmi. Kawsayninmanta, internetpi kawsaynin rikch'asqanapaqmi kawsayninanta rikch'asqanapaq kachkanmi, llank'ayta kani.",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Mana yachanichu kani, llank'ayta kani.",
     "restartApp": "Kaypiqa, aplicacionta qhipanichu kani.",
@@ -4366,6 +4369,8 @@
     "hasFundsWarningTitle": "Yuyay",
     "hasFundsWarningBody": "Wallet-niykipi {balance} kachkan. Allin kawsayniykipaq, qullqi kapuq cuentakunata mana pichaykachiykuchu.",
     "hasFundsWarningHelper": "Pichayta qatipayta munaspaqa, cuentaykita ch'usaqyachiy utaq circular economies-man qullqita qoy.",
-    "hasFundsWarningButton": "Kutiy"
+    "hasFundsWarningButton": "Kutiy",
+    "removalFailed": "{identifier: string} cuentata mana qichuyta atikurqanchu. Yapamanta ruray.",
+    "removalIncomplete": "{identifier: string} cuentata mana tukuyta qichuyta atikurqanchu. Yanapakuypaq {email: string} nisqaman qillqay."
   }
 }

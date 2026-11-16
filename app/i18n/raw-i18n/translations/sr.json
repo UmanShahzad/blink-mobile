@@ -3007,6 +3007,7 @@
     "note": "Белешка",
     "notification": "Нотификација",
     "ok": "ОК",
+    "okay": "У реду",
     "or": "or",
     "openWallet": "Отвори новчаник",
     "onchain": "На блокчејну",
@@ -3086,7 +3087,9 @@
     "network": {
       "server": "Серверска грешка. Молимо вас покушајте поново касније",
       "request": "Проблем са захтевом.\nКонтактирајте подршку уколико проблем и даље постоји",
-      "connection": "Проблем са везом.\nПроверите вашу интернет конекцију"
+      "connection": "Проблем са везом.\nПроверите вашу интернет конекцију",
+      "statusCode": "Status code: {statusCode: number}",
+      "errorCode": "Error code: {errorCode: string}"
     },
     "unexpectedError": "Догодила се неочекивана грешка",
     "restartApp": "Молимо вас рестартујте апликацију.",
@@ -4366,6 +4369,8 @@
     "hasFundsWarningTitle": "Упозорење",
     "hasFundsWarningBody": "Ваш новчаник има стање од {balance}. Због ваше безбедности, не дозвољавамо брисање налога са средствима.",
     "hasFundsWarningHelper": "Да бисте наставили са брисањем, испразните свој налог или донирајте циркуларним економијама.",
-    "hasFundsWarningButton": "Назад"
+    "hasFundsWarningButton": "Назад",
+    "removalFailed": "Није могуће уклонити налог {identifier: string}. Покушајте поново.",
+    "removalIncomplete": "Није могуће потпуно уклонити налог {identifier: string}. За помоћ се обратите на {email: string}."
   }
 }
