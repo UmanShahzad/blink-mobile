@@ -67,8 +67,6 @@ export const createSelfCustodialLightningPaymentDetails = <T extends WalletCurre
         }
       : undefined,
     feePolicy,
-    // Only a send that converts dollars can see its quote move with the price.
-    quoteRef: isUsdSend ? {} : undefined,
   }
 
   const sendPaymentAndGetFee: PaymentDetailSendPaymentGetFee<T> = settlementAmount.amount
