@@ -1,8 +1,9 @@
 import { makeStyles } from "@rn-vui/themed"
+import { groupTitleGap } from "@app/rne-theme/tokens"
 
 export const useSharedStepStyles = makeStyles(({ colors }) => ({
   section: {
-    gap: 3,
+    gap: groupTitleGap,
   },
   sectionTitle: {
     color: colors.textOnBackground,
